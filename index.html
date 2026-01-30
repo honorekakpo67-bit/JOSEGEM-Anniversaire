@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOSEGEM Anniversaire - Créateur de Cartes & Vidéos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff6b6b;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-reverse: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header & Navigation */
+        .header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(106, 17, 203, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5em;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .logo-text p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px;
+            padding: 5px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab-btn {
+            padding: 12px 30px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        
+        .tab-btn:hover:not(.active) {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .creator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 900px) {
+            .creator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Panels */
+        .panel {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .panel:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+        
+        .panel-header {
+            background: var(--gradient);
+            color: white;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .panel-header i {
+            font-size: 1.8em;
+        }
+        
+        .panel-header h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        
+        .panel-body {
+            padding: 30px;
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            z-index: 1;
+        }
+        
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: #f8f9fa;
+        }
+        
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+        
+        .file-upload-area {
+            border: 3px dashed var(--primary);
+            border-radius: var(--radius);
+            padding: 40px 20px;
+            text-align: center;
+            background: #f8f9ff;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+        
+        .file-upload-area:hover {
+            background: #edf0ff;
+            border-color: var(--secondary);
+        }
+        
+        .file-upload-area.drag-over {
+            background: #e3e8ff;
+            border-color: var(--secondary);
+            transform: scale(1.02);
+        }
+        
+        .upload-icon {
+            font-size: 3em;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .file-list {
+            display: grid;
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            transition: var(--transition);
+        }
+        
+        .file-item:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .file-preview {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #f0f0f0;
+        }
+        
+        .remove-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .remove-btn:hover {
+            background: #ff5252;
+            transform: rotate(90deg);
+        }
+        
+        /* Audio Controls */
+        .audio-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .audio-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 140px;
+            justify-content: center;
+        }
+        
+        .audio-btn.record {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .audio-btn.upload {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .audio-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .audio-preview {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+        }
+        
+        /* Preview Section */
+        .preview-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .preview-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .preview-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn.download {
+            background: var(--success);
+            color: white;
+        }
+        
+        .action-btn.share {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .action-btn.new {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Carte Preview */
+        .card-preview {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+            background: white;
+        }
+        
+        .card-image-container {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #cardPreviewImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card-image-container:hover #cardPreviewImage {
+            transform: scale(1.05);
+        }
+        
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 30px;
+            color: white;
+        }
+        
+        .card-text {
+            text-align: center;
+        }
+        
+        .card-name {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .card-message {
+            font-size: 1.2em;
+            line-height: 1.5;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        
+        .card-audio {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .card-audio:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        /* Video Preview */
+        .video-preview-container {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: #000;
+            margin-bottom: 20px;
+        }
+        
+        #videoPreview {
+            width: 100%;
+            display: block;
+            border-radius: var(--radius);
+        }
+        
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .video-preview-container:hover .video-controls {
+            opacity: 1;
+        }
+        
+        .video-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        
+        .video-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+        
+        /* Timeline */
+        .timeline {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 15px 0;
+            margin-top: 20px;
+        }
+        
+        .timeline-item {
+            flex-shrink: 0;
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .timeline-item.active {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .timeline-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Templates */
+        .templates-section {
+            margin-top: 30px;
+        }
+        
+        .templates-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .template-item {
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border: 3px solid transparent;
+        }
+        
+        .template-item.active {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .template-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .template-preview {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+        
+        .template-name {
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+            background: white;
+        }
+        
+        /* Effects */
+        .effects-section {
+            margin-top: 30px;
+        }
+        
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .effect-btn {
+            padding: 15px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .effect-btn.active, .effect-btn:hover {
+            border-color: var(--primary);
+            background: #f0f4ff;
+            transform: translateY(-3px);
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 50px 20px;
+            display: none;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #fff;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-logo {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .about-text {
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .creator-info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .creator-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .creator-title {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            
+            .panel-body {
+                padding: 20px;
+            }
+            
+            .audio-controls {
+                flex-direction: column;
+            }
+            
+            .audio-btn {
+                width: 100%;
+            }
+            
+            .preview-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .card-name {
+                font-size: 1.8em;
+            }
+            
+            .card-message {
+                font-size: 1em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text h1 {
+                font-size: 1.5em;
+            }
+            
+            .panel-header {
+                padding: 20px;
+            }
+            
+            .card-image-container {
+                height: 300px;
+            }
+            
+            .templates-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .effects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🎂</div>
+                <div class="logo-text">
+                    <h1>JOSEGEM Anniversaire</h1>
+                    <p>Créez des cartes & vidéos uniques avec IA</p>
+                </div>
+            </div>
+            
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('carte')">
+                    <i class="fas fa-image"></i> Créer une Carte
+                </button>
+                <button class="tab-btn" onclick="switchTab('video')">
+                    <i class="fas fa-video"></i> Créer une Vidéo
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Carte Tab -->
+        <div id="carte-tab" class="tab-content active">
+            <div class="creator-container">
+                <!-- Left Panel - Configuration -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <i class="fas fa-cog"></i>
+                        <h2>Configuration de la Carte</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label for="carteName"><i class="fas fa-user"></i> Nom du destinataire</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="carteName" placeholder="Ex: Marie Dupont" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="carteRelation"><i class="fas fa-heart"></i> Votre relation</label>
+                            <div class="input-group">
+                                <i class="fas fa-heart"></i>
+                                <select id="carteRelation" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="ami">Ami(e)</option>
+                                    <option value="amoureux">Amoureux(se)</option>
+                                    <option value="famille">Famille</option>
+                                    <option value="collegue">Collègue</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="carteMessage"><i class="fas fa-comment"></i> Message personnalisé (optionnel)</label>
+                            <div class="input-group">
+                                <i class="fas fa-comment"></i>
+                                <textarea id="carteMessage" placeholder="Votre message personnalisé..." rows="3"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-image"></i> Photo principale <span class="badge">IA</span></label>
+                            <div class="file-upload-area" id="cartePhotoDrop">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h3>Glissez-déposez une photo</h3>
+                                <p>ou cliquez pour sélectionner</p>
+                                <p style="font-size: 0.9em; color: #666;">JPG, PNG (max 5MB)</p>
+                                <input type="file" id="cartePhotoUpload" accept="image/*" style="display: none;">
+                            </div>
+                            <div class="file-list" id="cartePhotoList"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-music"></i> Message audio (optionnel)</label>
+                            <div class="audio-controls">
+                                <button class="audio-btn record" onclick="startRecording('carte')">
+                                    <i class="fas fa-microphone"></i> Enregistrer
+                                </button>
+                                <button class="audio-btn upload" onclick="uploadAudio('carte')">
+                                    <i class="fas fa-upload"></i> Importer
+                                </button>
+                                <input type="file" id="carteAudioFile" accept="audio/*" style="display: none;">
+                            </div>
+                            <audio id="carteAudioPreview" controls class="audio-preview"></audio>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Panel - Templates -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <i class="fas fa-palette"></i>
+                        <h2>Modèles de Cartes</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="templates-section">
+                            <div class="templates-title">
+                                <i class="fas fa-th-large"></i> Choisissez un modèle
+                            </div>
+                            <div class="templates-grid" id="carteTemplates">
+                                <!-- Templates loaded by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="effects-section">
+                            <div class="templates-title">
+                                <i class="fas fa-magic"></i> Effets visuels
+                            </div>
+                            <div class="effects-grid">
+                                <div class="effect-btn active" onclick="applyCarteEffect('none')">Classique</div>
+                                <div class="effect-btn" onclick="applyCarteEffect('vintage')">Vintage</div>
+                                <div class="effect-btn" onclick="applyCarteEffect('elegant')">Élégant</div>
+                                <div class="effect-btn" onclick="applyCarteEffect('modern')">Moderne</div>
+                                <div class="effect-btn" onclick="applyCarteEffect('fun')">Fun</div>
+                                <div class="effect-btn" onclick="applyCarteEffect('romantic')">Romantique</div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="action-btn share" onclick="generateCarte()" style="padding: 18px 40px; font-size: 18px;">
+                                <i class="fas fa-wand-magic-sparkles"></i> Générer la Carte avec IA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Preview Section -->
+            <div class="preview-container">
+                <div class="preview-header">
+                    <div class="preview-title">
+                        <i class="fas fa-eye"></i> Aperçu de votre Carte
+                    </div>
+                    <div class="preview-actions" id="carteActions" style="display: none;">
+                        <button class="action-btn download" onclick="downloadCarte()">
+                            <i class="fas fa-download"></i> Télécharger
+                        </button>
+                        <button class="action-btn share" onclick="shareCarte()">
+                            <i class="fas fa-share-alt"></i> Partager
+                        </button>
+                        <button class="action-btn new" onclick="newCarte()">
+                            <i class="fas fa-plus"></i> Nouvelle Carte
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-preview" id="cartePreview">
+                    <div class="card-image-container">
+                        <img id="cardPreviewImage" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjBmNGZmIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkFwZXJ5w6kgZGUgbGEgY2FydGUgZOKAmWFubml2ZXJzYWlyZTwvdGV4dD48L3N2Zz4=" alt="Aperçu carte">
+                        <div class="card-overlay">
+                            <div class="card-text">
+                                <div class="card-name" id="previewCardName">Nom du destinataire</div>
+                                <div class="card-message" id="previewCardMessage">Votre message personnalisé apparaîtra ici...</div>
+                            </div>
+                        </div>
+                        <div class="card-audio" id="cardAudioPlayer" style="display: none;">
+                            <i class="fas fa-volume-up"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="loading" id="carteLoading">
+                    <div class="spinner"></div>
+                    <h3>L'IA génère votre carte unique...</h3>
+                    <p>Application du modèle, génération du texte, optimisation de l'image...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Video Tab -->
+        <div id="video-tab" class="tab-content">
+            <div class="creator-container">
+                <!-- Left Panel - Configuration Vidéo -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <i class="fas fa-film"></i>
+                        <h2>Configuration Vidéo</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label for="videoName"><i class="fas fa-user"></i> Nom du destinataire</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="videoName" placeholder="Ex: Sophie Martin" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="videoAge"><i class="fas fa-birthday-cake"></i> Âge</label>
+                            <div class="input-group">
+                                <i class="fas fa-birthday-cake"></i>
+                                <input type="number" id="videoAge" placeholder="Ex: 30" min="1" max="120">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-images"></i> Photos pour la vidéo <span class="badge">IA</span></label>
+                            <div class="file-upload-area" id="videoPhotosDrop">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h3>Glissez-déposez plusieurs photos</h3>
+                                <p>ou cliquez pour sélectionner (3-10 photos recommandées)</p>
+                                <p style="font-size: 0.9em; color: #666;">JPG, PNG, GIF (max 10 photos)</p>
+                                <input type="file" id="videoPhotosUpload" accept="image/*" multiple style="display: none;">
+                            </div>
+                            <div class="file-list" id="videoPhotosList"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-music"></i> Audio & Musique</label>
+                            <div class="audio-controls">
+                                <button class="audio-btn record" onclick="startRecording('video')">
+                                    <i class="fas fa-microphone"></i> Message vocal
+                                </button>
+                                <button class="audio-btn upload" onclick="uploadAudio('video')">
+                                    <i class="fas fa-upload"></i> Importer audio
+                                </button>
+                                <input type="file" id="videoAudioFile" accept="audio/*" style="display: none;">
+                            </div>
+                            <audio id="videoAudioPreview" controls class="audio-preview"></audio>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Panel - Templates Vidéo -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <i class="fas fa-video"></i>
+                        <h2>Style Vidéo & Effets</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label for="videoStyle"><i class="fas fa-palette"></i> Style de montage</label>
+                            <div class="input-group">
+                                <i class="fas fa-palette"></i>
+                                <select id="videoStyle" required>
+                                    <option value="">Choisissez un style</option>
+                                    <option value="cinematic">Cinématique</option>
+                                    <option value="modern">Moderne & Dynamique</option>
+                                    <option value="romantic">Romantique</option>
+                                    <option value="fun">Fun & Coloré</option>
+                                    <option value="elegant">Élégant & Classique</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="templates-section">
+                            <div class="templates-title">
+                                <i class="fas fa-th-large"></i> Transitions
+                            </div>
+                            <div class="templates-grid">
+                                <div class="template-item active" onclick="selectTransition('fade')">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNmExMWNiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkZvbmR1PC90ZXh0Pjwvc3ZnPg==" class="template-preview">
+                                    <div class="template-name">Fondu</div>
+                                </div>
+                                <div class="template-item" onclick="selectTransition('slide')">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMjU3NWZjIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkdsaXNzZW1lbnQ8L3RleHQ+PC9zdmc+" class="template-preview">
+                                    <div class="template-name">Glissement</div>
+                                </div>
+                                <div class="template-item" onclick="selectTransition('zoom')">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY2YjZiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPlpvb208L3RleHQ+PC9zdmc+" class="template-preview">
+                                    <div class="template-name">Zoom</div>
+                                </div>
+                                <div class="template-item" onclick="selectTransition('rotate')">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNGNhZjUwIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPlJvdGF0aW9uPC90ZXh0Pjwvc3ZnPg==" class="template-preview">
+                                    <div class="template-name">Rotation</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="effects-section">
+                            <div class="templates-title">
+                                <i class="fas fa-star"></i> Effets spéciaux
+                            </div>
+                            <div class="effects-grid">
+                                <div class="effect-btn active" onclick="applyVideoEffect('none')">Aucun</div>
+                                <div class="effect-btn" onclick="applyVideoEffect('confetti')">Confettis</div>
+                                <div class="effect-btn" onclick="applyVideoEffect('sparkle')">Étincelles</div>
+                                <div class="effect-btn" onclick="applyVideoEffect('hearts')">Cœurs</div>
+                                <div class="effect-btn" onclick="applyVideoEffect('glitch')">Glitch</div>
+                                <div class="effect-btn" onclick="applyVideoEffect('vintage')">Vintage</div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="action-btn share" onclick="generateVideo()" style="padding: 18px 40px; font-size: 18px;">
+                                <i class="fas fa-film"></i> Générer la Vidéo avec IA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Preview Vidéo -->
+            <div class="preview-container">
+                <div class="preview-header">
+                    <div class="preview-title">
+                        <i class="fas fa-video"></i> Aperçu de votre Vidéo
+                    </div>
+                    <div class="preview-actions" id="videoActions" style="display: none;">
+                        <button class="action-btn download" onclick="downloadVideo()">
+                            <i class="fas fa-download"></i> Télécharger
+                        </button>
+                        <button class="action-btn share" onclick="shareVideo()">
+                            <i class="fas fa-share-alt"></i> Partager
+                        </button>
+                        <button class="action-btn new" onclick="newVideo()">
+                            <i class="fas fa-plus"></i> Nouvelle Vidéo
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="video-preview-container">
+                    <video id="videoPreview" controls></video>
+                    <div class="video-controls">
+                        <button class="video-btn" onclick="playPauseVideo()">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="video-btn" onclick="restartVideo()">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="video-btn" onclick="muteVideo()">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="timeline" id="videoTimeline"></div>
+                
+                <div class="loading" id="videoLoading">
+                    <div class="spinner"></div>
+                    <h3>L'IA crée votre vidéo professionnelle...</h3>
+                    <p>Montage des photos, ajout de la musique, génération des transitions...</p>
+                    <div style="margin-top: 20px; color: #666; text-align: left; max-width: 500px; margin: 20px auto;">
+                        <div><i class="fas fa-check"></i> Analyse des photos</div>
+                        <div><i class="fas fa-check"></i> Génération du texte IA</div>
+                        <div><i class="fas fa-sync-alt fa-spin"></i> Création des transitions</div>
+                        <div><i class="far fa-clock"></i> Ajout de la musique et des effets</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">JOSEGEM</div>
+                <p class="about-text">
+                    Plateforme innovante de création de cartes et vidéos d'anniversaire personnalisées. 
+                    Utilisez l'IA pour créer des souvenirs uniques et mémorables.
+                </p>
+                <div class="creator-info">
+                    <div class="creator-name">Honoré KAKPO</div>
+                    <div class="creator-title">Informaticien & Programmeur</div>
+                    <div style="margin-top: 10px; font-size: 0.9em;">
+                        <i class="fas fa-code"></i> Développeur Full Stack
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li><a href="#"><i class="fas fa-image"></i> Créer une Carte</a></li>
+                    <li><a href="#"><i class="fas fa-video"></i> Créer une Vidéo</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Aide & Support</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Informations</h3>
+                <p style="margin-bottom: 20px; opacity: 0.8;">
+                    <strong>C4ES</strong> - Création 4.0 Édition Spéciale<br>
+                    Version 2.0.1 • Tous droits réservés
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 JOSEGEM Anniversaire. Créé par Honoré KAKPO - Informaticien & Programmeur.</p>
+            <p style="margin-top: 10px;">C4ES - Plateforme d'édition et création multimédia</p>
+        </div>
+    </footer>
+
+    <!-- Hidden Canvas for Generation -->
+    <canvas id="generationCanvas" style="display: none;"></canvas>
+
+    <script>
+        // ========== GLOBAL VARIABLES ==========
+        let currentTab = 'carte';
+        let cartePhotos = [];
+        let videoPhotos = [];
+        let carteAudio = null;
+        let videoAudio = null;
+        let currentCarteEffect = 'none';
+        let currentVideoEffect = 'none';
+        let currentTransition = 'fade';
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let currentRecordingType = '';
+        let generatedCarteUrl = null;
+        let generatedVideoUrl = null;
+        
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            initFileUploads();
+            initTemplates();
+            initEventListeners();
+        });
+        
+        function initFileUploads() {
+            // Carte photo upload
+            const carteDropZone = document.getElementById('cartePhotoDrop');
+            const carteFileInput = document.getElementById('cartePhotoUpload');
+            
+            carteDropZone.addEventListener('click', () => carteFileInput.click());
+            carteFileInput.addEventListener('change', (e) => handleFileUpload(e, 'carte'));
+            initDragAndDrop(carteDropZone, 'carte');
+            
+            // Video photos upload
+            const videoDropZone = document.getElementById('videoPhotosDrop');
+            const videoFileInput = document.getElementById('videoPhotosUpload');
+            
+            videoDropZone.addEventListener('click', () => videoFileInput.click());
+            videoFileInput.addEventListener('change', (e) => handleFileUpload(e, 'video'));
+            initDragAndDrop(videoDropZone, 'video');
+        }
+        
+        function initDragAndDrop(dropZone, type) {
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drag-over');
+            });
+            
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('drag-over');
+            });
+            
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+                const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+                handleFiles(files, type);
+            });
+        }
+        
+        function initTemplates() {
+            const carteTemplates = [
+                { id: 'classic', name: 'Classique', color: '#6a11cb' },
+                { id: 'modern', name: 'Moderne', color: '#2575fc' },
+                { id: 'elegant', name: 'Élégant', color: '#2d3436' },
+                { id: 'fun', name: 'Fun', color: '#ff6b6b' },
+                { id: 'romantic', name: 'Romantique', color: '#e84393' },
+                { id: 'minimal', name: 'Minimaliste', color: '#00b894' }
+            ];
+            
+            const container = document.getElementById('carteTemplates');
+            carteTemplates.forEach(template => {
+                const templateItem = document.createElement('div');
+                templateItem.className = 'template-item';
+                if (template.id === 'classic') templateItem.classList.add('active');
+                templateItem.innerHTML = `
+                    <img src="data:image/svg+xml;base64,${btoa(`
+                        <svg width="150" height="100" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100%" height="100%" fill="${template.color}"/>
+                            <text x="50%" y="50%" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle" dy=".3em">${template.name}</text>
+                        </svg>
+                    `)}" class="template-preview">
+                    <div class="template-name">${template.name}</div>
+                `;
+                templateItem.addEventListener('click', () => selectCarteTemplate(template.id));
+                container.appendChild(templateItem);
+            });
+        }
+        
+        function initEventListeners() {
+            // Audio file inputs
+            document.getElementById('carteAudioFile').addEventListener('change', (e) => handleAudioUpload(e, 'carte'));
+            document.getElementById('videoAudioFile').addEventListener('change', (e) => handleAudioUpload(e, 'video'));
+            
+            // Real-time updates for card
+            document.getElementById('carteName').addEventListener('input', updateCartePreview);
+            document.getElementById('carteMessage').addEventListener('input', updateCartePreview);
+            document.getElementById('carteRelation').addEventListener('change', updateCartePreview);
+        }
+        
+        // ========== TAB MANAGEMENT ==========
+        function switchTab(tabName) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.tab-btn[onclick="switchTab('${tabName}')"]`).classList.add('active');
+            
+            // Update active tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            currentTab = tabName;
+        }
+        
+        // ========== FILE HANDLING ==========
+        function handleFileUpload(event, type) {
+            const files = Array.from(event.target.files).filter(f => f.type.startsWith('image/'));
+            handleFiles(files, type);
+        }
+        
+        function handleFiles(files, type) {
+            const maxFiles = type === 'carte' ? 1 : 10;
+            const currentFiles = type === 'carte' ? cartePhotos : videoPhotos;
+            const remainingSlots = maxFiles - currentFiles.length;
+            
+            files.slice(0, remainingSlots).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const fileObj = {
+                        url: e.target.result,
+                        name: file.name,
+                        file: file
+                    };
+                    
+                    if (type === 'carte') {
+                        cartePhotos = [fileObj]; // Only one photo for card
+                    } else {
+                        videoPhotos.push(fileObj);
+                    }
+                    
+                    updateFileList(type);
+                    if (type === 'carte') updateCartePreview();
+                    if (type === 'video') updateVideoTimeline();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function updateFileList(type) {
+            const fileListId = type === 'carte' ? 'cartePhotoList' : 'videoPhotosList';
+            const files = type === 'carte' ? cartePhotos : videoPhotos;
+            const list = document.getElementById(fileListId);
+            
+            list.innerHTML = '';
+            
+            files.forEach((file, index) => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerHTML = `
+                    <div class="file-info">
+                        <img src="${file.url}" class="file-preview" alt="${file.name}">
+                        <span>${file.name}</span>
+                    </div>
+                    <button class="remove-btn" onclick="removeFile(${index}, '${type}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                list.appendChild(div);
+            });
+        }
+        
+        function removeFile(index, type) {
+            if (type === 'carte') {
+                cartePhotos.splice(index, 1);
+                updateFileList('carte');
+                updateCartePreview();
+            } else {
+                videoPhotos.splice(index, 1);
+                updateFileList('video');
+                updateVideoTimeline();
+            }
+        }
+        
+        // ========== AUDIO HANDLING ==========
+        function startRecording(type) {
+            currentRecordingType = type;
+            
+            if (isRecording) {
+                stopRecording();
+                return;
+            }
+            
+            navigator.mediaDevices.getUserMedia({ audio: true })
+                .then(stream => {
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+                    
+                    mediaRecorder.onstop = () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        
+                        if (currentRecordingType === 'carte') {
+                            carteAudio = audioBlob;
+                            document.getElementById('carteAudioPreview').src = audioUrl;
+                        } else {
+                            videoAudio = audioBlob;
+                            document.getElementById('videoAudioPreview').src = audioUrl;
+                        }
+                        
+                        stream.getTracks().forEach(track => track.stop());
+                        isRecording = false;
+                    };
+                    
+                    mediaRecorder.start();
+                    isRecording = true;
+                    
+                    // Update button text
+                    const button = document.querySelector(`[onclick="startRecording('${type}')"]`);
+                    button.innerHTML = '<i class="fas fa-stop"></i> Arrêter';
+                    
+                    alert(`Enregistrement ${type} en cours... Cliquez à nouveau sur le bouton pour arrêter.`);
+                })
+                .catch(err => {
+                    console.error("Erreur d'enregistrement:", err);
+                    alert("Impossible d'accéder au microphone. Vérifiez vos permissions.");
+                });
+        }
+        
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                
+                // Reset button text
+                const button = document.querySelector(`[onclick="startRecording('${currentRecordingType}')"]`);
+                button.innerHTML = currentRecordingType === 'carte' ? 
+                    '<i class="fas fa-microphone"></i> Enregistrer' : 
+                    '<i class="fas fa-microphone"></i> Message vocal';
+            }
+        }
+        
+        function uploadAudio(type) {
+            const inputId = type === 'carte' ? 'carteAudioFile' : 'videoAudioFile';
+            document.getElementById(inputId).click();
+        }
+        
+        function handleAudioUpload(event, type) {
+            const file = event.target.files[0];
+            if (file) {
+                const audioBlob = file;
+                const audioUrl = URL.createObjectURL(file);
+                
+                if (type === 'carte') {
+                    carteAudio = audioBlob;
+                    document.getElementById('carteAudioPreview').src = audioUrl;
+                } else {
+                    videoAudio = audioBlob;
+                    document.getElementById('videoAudioPreview').src = audioUrl;
+                }
+            }
+        }
+        
+        // ========== CARTE FUNCTIONS ==========
+        function selectCarteTemplate(templateId) {
+            document.querySelectorAll('#carteTemplates .template-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.template-item').classList.add('active');
+            updateCartePreview();
+        }
+        
+        function applyCarteEffect(effect) {
+            currentCarteEffect = effect;
+            document.querySelectorAll('.effect-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            updateCartePreview();
+        }
+        
+        function updateCartePreview() {
+            const name = document.getElementById('carteName').value || "Nom du destinataire";
+            const message = document.getElementById('carteMessage').value || 
+                           "Votre message personnalisé apparaîtra ici...";
+            
+            document.getElementById('previewCardName').textContent = name;
+            document.getElementById('previewCardMessage').textContent = message;
+            
+            // Update card image if available
+            if (cartePhotos.length > 0) {
+                document.getElementById('cardPreviewImage').src = cartePhotos[0].url;
+            }
+            
+            // Show/hide audio player
+            const audioPlayer = document.getElementById('cardAudioPlayer');
+            if (carteAudio) {
+                audioPlayer.style.display = 'block';
+                audioPlayer.onclick = () => {
+                    const audio = document.getElementById('carteAudioPreview');
+                    audio.play();
+                };
+            } else {
+                audioPlayer.style.display = 'none';
+            }
+        }
+        
+        function generateCarte() {
+            const name = document.getElementById('carteName').value;
+            const relation = document.getElementById('carteRelation').value;
+            
+            if (!name || !relation) {
+                alert("Veuillez remplir le nom et la relation !");
+                return;
+            }
+            
+            if (cartePhotos.length === 0) {
+                alert("Veuillez ajouter une photo !");
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('carteLoading').style.display = 'block';
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                // Generate AI text
+                const aiMessage = generateAIMessage(name, relation, 'carte');
+                document.getElementById('previewCardMessage').textContent = aiMessage;
+                
+                // Create the final card
+                createFinalCarte();
+                
+                // Hide loading, show actions
+                document.getElementById('carteLoading').style.display = 'none';
+                document.getElementById('carteActions').style.display = 'flex';
+                
+                // Scroll to preview
+                document.getElementById('cartePreview').scrollIntoView({ behavior: 'smooth' });
+            }, 2000);
+        }
+        
+        function createFinalCarte() {
+            const canvas = document.getElementById('generationCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = 1200;
+            canvas.height = 800;
+            
+            // Draw based on selected effect
+            drawCarteWithEffect(ctx, currentCarteEffect);
+            
+            // Convert to image
+            generatedCarteUrl = canvas.toDataURL('image/png');
+            document.getElementById('cardPreviewImage').src = generatedCarteUrl;
+        }
+        
+        function drawCarteWithEffect(ctx, effect) {
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw background based on effect
+            switch(effect) {
+                case 'vintage':
+                    ctx.fillStyle = '#f5e6d3';
+                    break;
+                case 'elegant':
+                    ctx.fillStyle = '#2d3436';
+                    break;
+                case 'modern':
+                    ctx.fillStyle = '#ffffff';
+                    break;
+                case 'fun':
+                    ctx.fillStyle = '#ffeaa7';
+                    break;
+                case 'romantic':
+                    ctx.fillStyle = '#fd79a8';
+                    break;
+                default:
+                    ctx.fillStyle = '#ffffff';
+            }
+            
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw image if available
+            if (cartePhotos.length > 0) {
+                const img = new Image();
+                img.onload = function() {
+                    // Calculate dimensions to fit
+                    const scale = Math.min(canvas.width / img.width, canvas.height * 0.7 / img.height);
+                    const width = img.width * scale;
+                    const height = img.height * scale;
+                    const x = (canvas.width - width) / 2;
+                    const y = 50;
+                    
+                    // Apply effect filters
+                    ctx.save();
+                    if (effect === 'vintage') {
+                        ctx.filter = 'sepia(0.5) contrast(1.2)';
+                    } else if (effect === 'elegant') {
+                        ctx.filter = 'grayscale(0.3) brightness(0.9)';
+                    }
+                    
+                    ctx.drawImage(img, x, y, width, height);
+                    ctx.restore();
+                    
+                    // Add text overlay
+                    ctx.fillStyle = effect === 'elegant' ? 'white' : 'rgba(0,0,0,0.7)';
+                    ctx.fillRect(0, canvas.height - 200, canvas.width, 200);
+                    
+                    ctx.fillStyle = effect === 'elegant' ? 'white' : 'white';
+                    ctx.font = 'bold 60px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(document.getElementById('carteName').value, canvas.width/2, canvas.height - 120);
+                    
+                    ctx.font = 'italic 30px Arial';
+                    const message = document.getElementById('previewCardMessage').textContent;
+                    wrapText(ctx, message, canvas.width/2, canvas.height - 60, 1000, 28);
+                };
+                img.src = cartePhotos[0].url;
+            }
+        }
+        
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let lines = [];
+            
+            for(let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                const testWidth = metrics.width;
+                
+                if (testWidth > maxWidth && n > 0) {
+                    lines.push(line);
+                    line = words[n] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line);
+            
+            for(let i = 0; i < lines.length; i++) {
+                ctx.fillText(lines[i], x, y + (i * lineHeight));
+            }
+        }
+        
+        function downloadCarte() {
+            if (generatedCarteUrl) {
+                const a = document.createElement('a');
+                a.href = generatedCarteUrl;
+                a.download = `carte-anniversaire-${document.getElementById('carteName').value}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
+        
+        function shareCarte() {
+            if (generatedCarteUrl && navigator.share) {
+                navigator.share({
+                    title: `Carte d'anniversaire pour ${document.getElementById('carteName').value}`,
+                    text: "Regarde la carte d'anniversaire que j'ai créée pour toi !",
+                    url: generatedCarteUrl
+                });
+            } else {
+                alert("Pour partager, téléchargez d'abord l'image et partagez-la depuis votre galerie !");
+            }
+        }
+        
+        function newCarte() {
+            if (confirm("Recommencer une nouvelle carte ?")) {
+                cartePhotos = [];
+                carteAudio = null;
+                document.getElementById('carteName').value = '';
+                document.getElementById('carteRelation').value = '';
+                document.getElementById('carteMessage').value = '';
+                document.getElementById('cartePhotoList').innerHTML = '';
+                document.getElementById('carteAudioPreview').src = '';
+                document.getElementById('carteActions').style.display = 'none';
+                updateCartePreview();
+            }
+        }
+        
+        // ========== VIDEO FUNCTIONS ==========
+        function selectTransition(transition) {
+            currentTransition = transition;
+            document.querySelectorAll('#video-tab .template-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.template-item').classList.add('active');
+        }
+        
+        function applyVideoEffect(effect) {
+            currentVideoEffect = effect;
+            document.querySelectorAll('#video-tab .effect-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function updateVideoTimeline() {
+            const timeline = document.getElementById('videoTimeline');
+            timeline.innerHTML = '';
+            
+            videoPhotos.forEach((photo, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                if (index === 0) item.classList.add('active');
+                item.innerHTML = `<img src="${photo.url}" alt="Photo ${index + 1}">`;
+                timeline.appendChild(item);
+            });
+        }
+        
+        function generateVideo() {
+            const name = document.getElementById('videoName').value;
+            const style = document.getElementById('videoStyle').value;
+            
+            if (!name || !style) {
+                alert("Veuillez remplir le nom et choisir un style !");
+                return;
+            }
+            
+            if (videoPhotos.length < 2) {
+                alert("Veuillez ajouter au moins 2 photos pour la vidéo !");
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('videoLoading').style.display = 'block';
+            document.getElementById('videoPreview').style.display = 'none';
+            document.getElementById('videoActions').style.display = 'none';
+            
+            // Simulate video generation
+            simulateVideoGeneration();
+        }
+        
+        function simulateVideoGeneration() {
+            const steps = [
+                "Analyse des photos...",
+                "Application du style " + document.getElementById('videoStyle').value + "...",
+                "Création des transitions " + currentTransition + "...",
+                "Ajout des effets " + currentVideoEffect + "...",
+                "Intégration de l'audio...",
+                "Génération du texte IA...",
+                "Rendu final de la vidéo..."
+            ];
+            
+            let step = 0;
+            const interval = setInterval(() => {
+                const loading = document.querySelector('#videoLoading p');
+                if (loading && step < steps.length) {
+                    loading.innerHTML = steps[step];
+                    step++;
+                } else {
+                    clearInterval(interval);
+                    
+                    // Create demo video
+                    createDemoVideo();
+                    
+                    // Hide loading, show video and actions
+                    setTimeout(() => {
+                        document.getElementById('videoLoading').style.display = 'none';
+                        document.getElementById('videoPreview').style.display = 'block';
+                        document.getElementById('videoActions').style.display = 'flex';
+                        
+                        // Auto-play video
+                        document.getElementById('videoPreview').play();
+                    }, 1000);
+                }
+            }, 800);
+        }
+        
+        function createDemoVideo() {
+            // In a real implementation, you would use:
+            // 1. MediaRecorder API to record canvas animations
+            // 2. FFmpeg.js for actual video processing
+            // 3. Web Audio API for audio mixing
+            
+            // For this demo, we'll create a simple animated video
+            const video = document.getElementById('videoPreview');
+            const canvas = document.getElementById('generationCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = 1280;
+            canvas.height = 720;
+            
+            // Create a simple video with the photos
+            const stream = canvas.captureStream(30);
+            const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+            const chunks = [];
+            
+            recorder.ondataavailable = (e) => {
+                if (e.data.size > 0) chunks.push(e.data);
+            };
+            
+            recorder.onstop = () => {
+                const blob = new Blob(chunks, { type: 'video/webm' });
+                generatedVideoUrl = URL.createObjectURL(blob);
+                video.src = generatedVideoUrl;
+            };
+            
+            recorder.start();
+            
+            // Animate photos on canvas
+            let currentPhoto = 0;
+            let startTime = Date.now();
+            const duration = 3000; // 3 seconds per photo
+            
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / 1000, 1);
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Apply background based on style
+                const style = document.getElementById('videoStyle').value;
+                applyVideoBackground(ctx, style);
+                
+                // Draw current photo with transition effect
+                if (videoPhotos[currentPhoto]) {
+                    const img = new Image();
+                    img.onload = function() {
+                        drawPhotoWithTransition(ctx, img, currentPhoto, progress);
+                        
+                        // Add text overlay
+                        ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                        ctx.fillRect(0, canvas.height - 150, canvas.width, 150);
+                        
+                        ctx.fillStyle = 'white';
+                        ctx.font = 'bold 50px Arial';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(`Joyeux Anniversaire ${document.getElementById('videoName').value} !`, 
+                                   canvas.width/2, canvas.height - 80);
+                        
+                        ctx.font = 'italic 30px Arial';
+                        const age = document.getElementById('videoAge').value;
+                        if (age) {
+                            ctx.fillText(`Bon ${age} ans !`, canvas.width/2, canvas.height - 30);
+                        }
+                    };
+                    img.src = videoPhotos[currentPhoto].url;
+                }
+                
+                // Move to next photo
+                if (elapsed > duration) {
+                    currentPhoto = (currentPhoto + 1) % videoPhotos.length;
+                    startTime = Date.now();
+                }
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+            
+            // Stop recording after showing all photos
+            setTimeout(() => recorder.stop(), videoPhotos.length * duration + 1000);
+        }
+        
+        function applyVideoBackground(ctx, style) {
+            switch(style) {
+                case 'cinematic':
+                    ctx.fillStyle = '#000000';
+                    break;
+                case 'modern':
+                    ctx.fillStyle = '#f0f4ff';
+                    break;
+                case 'romantic':
+                    ctx.fillStyle = '#ffe6f2';
+                    break;
+                case 'fun':
+                    ctx.fillStyle = '#fff9e6';
+                    break;
+                case 'elegant':
+                    ctx.fillStyle = '#2d3436';
+                    break;
+                default:
+                    ctx.fillStyle = '#ffffff';
+            }
+            ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+        }
+        
+        function drawPhotoWithTransition(ctx, img, index, progress) {
+            const transition = currentTransition;
+            
+            // Calculate position and size
+            const scale = 0.8;
+            const width = img.width * scale;
+            const height = img.height * scale;
+            const x = (ctx.canvas.width - width) / 2;
+            const y = (ctx.canvas.height - height) / 2 - 50;
+            
+            ctx.save();
+            
+            // Apply transition effect
+            switch(transition) {
+                case 'fade':
+                    ctx.globalAlpha = progress;
+                    break;
+                case 'slide':
+                    ctx.translate((1-progress) * ctx.canvas.width, 0);
+                    break;
+                case 'zoom':
+                    const zoomScale = 0.5 + progress * 0.5;
+                    ctx.translate(ctx.canvas.width/2, ctx.canvas.height/2);
+                    ctx.scale(zoomScale, zoomScale);
+                    ctx.translate(-ctx.canvas.width/2, -ctx.canvas.height/2);
+                    break;
+                case 'rotate':
+                    ctx.translate(ctx.canvas.width/2, ctx.canvas.height/2);
+                    ctx.rotate(progress * Math.PI * 2);
+                    ctx.translate(-ctx.canvas.width/2, -ctx.canvas.height/2);
+                    break;
+            }
+            
+            // Apply video effect
+            if (currentVideoEffect === 'vintage') {
+                ctx.filter = 'sepia(0.5) contrast(1.2) brightness(0.9)';
+            } else if (currentVideoEffect === 'glitch') {
+                if (Math.random() > 0.9) {
+                    ctx.translate(Math.random() * 10 - 5, Math.random() * 10 - 5);
+                }
+            }
+            
+            ctx.drawImage(img, x, y, width, height);
+            ctx.restore();
+        }
+        
+        function playPauseVideo() {
+            const video = document.getElementById('videoPreview');
+            if (video.paused) {
+                video.play();
+                event.target.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                video.pause();
+                event.target.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+        
+        function restartVideo() {
+            const video = document.getElementById('videoPreview');
+            video.currentTime = 0;
+            video.play();
+        }
+        
+        function muteVideo() {
+            const video = document.getElementById('videoPreview');
+            video.muted = !video.muted;
+            event.target.innerHTML = video.muted ? 
+                '<i class="fas fa-volume-mute"></i>' : 
+                '<i class="fas fa-volume-up"></i>';
+        }
+        
+        function downloadVideo() {
+            if (generatedVideoUrl) {
+                const a = document.createElement('a');
+                a.href = generatedVideoUrl;
+                a.download = `video-anniversaire-${document.getElementById('videoName').value}.webm`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
+        
+        function shareVideo() {
+            if (generatedVideoUrl && navigator.share) {
+                navigator.share({
+                    title: `Vidéo d'anniversaire pour ${document.getElementById('videoName').value}`,
+                    text: "Regarde la vidéo d'anniversaire que j'ai créée pour toi !",
+                    url: generatedVideoUrl
+                });
+            } else {
+                alert("Pour partager, téléchargez d'abord la vidéo et partagez-la depuis votre galerie !");
+            }
+        }
+        
+        function newVideo() {
+            if (confirm("Recommencer une nouvelle vidéo ?")) {
+                videoPhotos = [];
+                videoAudio = null;
+                document.getElementById('videoName').value = '';
+                document.getElementById('videoAge').value = '';
+                document.getElementById('videoStyle').value = '';
+                document.getElementById('videoPhotosList').innerHTML = '';
+                document.getElementById('videoAudioPreview').src = '';
+                document.getElementById('videoPreview').src = '';
+                document.getElementById('videoActions').style.display = 'none';
+                updateVideoTimeline();
+            }
+        }
+        
+        // ========== AI MESSAGE GENERATION ==========
+        function generateAIMessage(name, relation, type) {
+            const messages = {
+                carte: {
+                    ami: [
+                        `Cher(e) ${name}, en ce jour spécial, je voulais te dire à quel point tu comptes pour moi. Que cette nouvelle année soit remplie de bonheur, de santé et de réussite !`,
+                        `${name}, mon ami(e) ! Ta présence dans ma vie est un véritable cadeau. Je te souhaite un anniversaire aussi merveilleux que toi.`
+                    ],
+                    amoureux: [
+                        `Mon amour ${name}, chaque instant à tes côtés est précieux. Tu es ma plus belle aventure. Je t'aime plus que tout et te souhaite le plus beau des anniversaires.`,
+                        `À toi ${name}, l'amour de ma vie. Que cette journée soit remplie de moments magiques et que tous tes rêves se réalisent. Joyeux anniversaire mon cœur !`
+                    ],
+                    famille: [
+                        `À notre cher(e) ${name}, merci d'être cette personne exceptionnelle dans notre vie. Que cette année t'apporte joie, santé et épanouissement.`,
+                        `${name}, tu es le pilier de notre famille. Ton amour et ta générosité nous inspirent chaque jour. Nous te souhaitons un merveilleux anniversaire !`
+                    ],
+                    collegue: [
+                        `Cher(e) collègue ${name}, c'est un plaisir de travailler à tes côtés. Ton professionnalisme est exemplaire. Je te souhaite un excellent anniversaire !`,
+                        `${name}, en cette journée spéciale, je te souhaite beaucoup de succès et de bonheur. Joyeux anniversaire !`
+                    ]
+                },
+                video: {
+                    ami: [
+                        `Aujourd'hui, nous célébrons une personne exceptionnelle : ${name}. Ton amitié est un trésor, ta joie de vivre est contagieuse. Que cette nouvelle année t'apporte tout le bonheur que tu mérites !`,
+                        `${name}, regarde tous ces souvenirs que nous avons partagés. Chaque moment avec toi est unique. Bon anniversaire à l'ami(e) le plus incroyable !`
+                    ],
+                    amoureux: [
+                        `Mon amour ${name}, cette vidéo est pour toi. Chaque photo raconte notre histoire, chaque souvenir est gravé dans mon cœur. Je t'aime plus que tout. Joyeux anniversaire mon trésor !`,
+                        `À l'amour de ma vie, ${name}. Regarde comme nous avons créé de beaux moments ensemble. Que cette année soit encore plus merveilleuse que la précédente. Je t'aime éternellement.`
+                    ],
+                    famille: [
+                        `${name}, regarde cette compilation de nos plus beaux souvenirs familiaux. Tu es notre fierté, notre bonheur. Que cette nouvelle année soit remplie de santé, de réussite et de moments précieux en famille.`,
+                        `À notre cher(e) ${name}, cette vidéo retrace les moments inoubliables que nous avons partagés. Merci d'illuminer nos vies. Nous t'aimons et te souhaitons un magnifique anniversaire !`
+                    ],
+                    collegue: [
+                        `${name}, collègue et ami(e), cette vidéo célèbre ton parcours exceptionnel. Ton professionnalisme et ta bonne humeur font de toi une personne précieuse. Excellent anniversaire !`,
+                        `Cher(e) ${name}, en cette journée spéciale, nous voulions te rappeler tous les beaux moments passés ensemble au travail. Continue d'illuminer notre quotidien. Joyeux anniversaire !`
+                    ]
+                }
+            };
+            
+            const defaultMessages = {
+                carte: `Joyeux anniversaire ${name} ! Que cette journée soit remplie de joie, de rires et de beaux moments.`,
+                video: `Célébrons aujourd'hui une personne extraordinaire : ${name}. Que cette nouvelle année de vie soit remplie de bonheur, de santé et de réussite dans tous tes projets !`
+            };
+            
+            const relationMessages = messages[type]?.[relation] || [defaultMessages[type]];
+            return relationMessages[Math.floor(Math.random() * relationMessages.length)];
+        }
+        
+        // ========== PERFORMANCE OPTIMIZATIONS ==========
+        // Debounce function for performance
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        // Optimized resize handler
+        const optimizedResize = debounce(function() {
+            // Handle responsive adjustments
+            if (window.innerWidth < 768) {
+                // Mobile optimizations
+                document.querySelectorAll('.panel-body').forEach(panel => {
+                    panel.style.padding = '15px';
+                });
+            }
+        }, 250);
+        
+        window.addEventListener('resize', optimizedResize);
+        
+        // Initialize with current view
+        optimizedResize();
+    </script>
+</body>
+</html>
